@@ -1,0 +1,44 @@
+scoping_task:
+  description: >-
+    Search the web for open roles matching terms: "Python AI Engineer", "LLM Architect", 
+    or "Senior Backend Developer". Focus on finding companies prioritizing agentic frameworks.
+    Extract the company name, exact job description text, and contact email or portal link.
+  expected_output: >-
+    A structured dictionary containing 'company', 'role_title', 'job_description', and 'contact_email'.
+  agent: scout_agent
+
+tailoring_task:
+  description: >-
+    Read the user's master career profile text from 'resume_master.txt' and the target job description. 
+    Rewrite the profile to emphasize key architectural achievements (e.g., delivering MVPs independently, 
+    fine-tuning/tracing models, managing complex multi-agent architectures). Ensure the 1-year aggregate 
+    experience reads as highly technical, deep, and mature. Do not alter facts, but optimize the phrasing for impact.
+  expected_output: >-
+    A freshly tailored resume in clean markdown format highlighting project achievements and metrics matching the JD.
+  agent: resume_architect
+
+evaluation_task:
+  description: >-
+    Compare the tailored resume against the target job description. Act as a strict HR Gatekeeper. 
+    Rate the match from 0-100. If any critical skills are missing or bullet points lack quantitative metrics, 
+    state the exact reasons for rejection so the architect can iterate.
+  expected_output: >-
+    A JSON-compliant block with keys 'match_score' (int), 'pass' (bool), and 'critique_notes' (string).
+  agent: hr_critic
+
+outreach_drafting_task:
+  description: >-
+    Review the target role and the approved tailored resume. Draft a professional, compelling, and concise 
+    application email to the hiring team. Create a distinct, punchy subject line that summarizes 
+    technical capability and immediate business value. Do not use generic filler words.
+  expected_output: >-
+    A text file format showing 'Subject: ...' and 'Body: ...' ready for review.
+  agent: diplomat_agent
+
+dispatch_task:
+  description: >-
+    Take the fully finalized email body, subject line, and the path to the physical resume file, 
+    and use the Gmail tool to transmit the application securely.
+  expected_output: >-
+    A string message confirming the Google API thread ID and transaction status.
+  agent: dispatcher_agent
