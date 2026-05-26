@@ -1,0 +1,19 @@
+Name: Arunkumar Sivakumar
+Title: AI Engineer & Backend Systems Developer
+Location: Chennai, Tamil Nadu, India
+
+Summary:
+Highly adaptable AI and Backend Engineer with a concentrated year of intensive experience designing and deploying production-ready AI applications, multi-agent workflows, and robust backend architectures. Proven ability to execute end-to-end technical delivery—from orchestrating LLMs and fine-tuning models to full-stack development and Linux server deployments. Specializes in rapidly shipping high-impact products, treating infrastructure as code, and leveraging agentic frameworks to solve complex automation challenges.
+
+Key Projects & Achievements:
+- Scripten (formerly Studio AI): Developed a multi-agent content creation platform. Orchestrated complex LLM workflows and AI APIs entirely within a pure Next.js architecture.
+- AI Resume Builder & ATS Scorer: Engineered an intelligent career application leveraging FastAPI and LLMs to provide real-time AI resume suggestions, content generation, and automated ATS match scoring.
+- AI Voice Agent: Built and deployed a dynamic, conversational voice agent capable of handling real-time tasks by integrating speech models with LLM reasoning logic.
+- Enterprise LMS (Learning Management System): Architected and deployed a live production LMS backend within a strict 30-day window using Django Rest Framework (DRF), handling robust relational data and user states.
+- CLINiQ-SHIFT (Healthcare Hackathon): Designed an offline edge AI solution for nursing handoff safety. Focused on rigorous model tracing and optimizing local inference for hardware-constrained environments.
+
+Core Technologies & Proficiencies:
+- AI & Machine Learning: LLM Integration, Agentic AI, CrewAI, LangGraph, QLoRA (Model Fine-Tuning), RAG Architectures, Vector Databases, System Prompting.
+- Backend Engineering: Python, FastAPI (Primary for microservices), Django Rest Framework (DRF).
+- Frontend & Full-Stack: Next.js, React.
+- DevOps, Deployment & Infrastructure: Docker containerization, NGINX reverse proxies, Linux server administration, and end-to-end live deployment pipelines.

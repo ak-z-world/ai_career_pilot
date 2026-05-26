@@ -29,33 +29,24 @@ class GmailExecutionTool:
                 token.write(creds.to_json())
         return build('gmail', 'v1', credentials=creds)
 
-    @tool("Send out application via Gmail API securely")
+    @tool("Send Application via Gmail")
     def send_application_email(data_string: str) -> str:
-        """Sends an email using the Google Gmail API. 
-        Expects a string format parsed by commas or pipes containing: to_email|subject|body_text|file_path
-        """
+        """Sends an email via Gmail API. Format expected: to_email|subject|body_text|file_path"""
         try:
-            parts = data_string.split('|')
-            if len(parts) < 3:
-                return "Error: Invalid data string format provided to Gmail execution tool."
+            parts = [p.strip() for p in data_string.split('|')]
+            if len(parts) < 3: return "Error: Invalid format."
             
-            to_email = parts[0].strip()
-            subject = parts[1].strip()
-            body_text = parts[2].strip()
-            file_path = parts[3].strip() if len(parts) > 3 else None
+            to_email, subject, body_text = parts[0], parts[1], parts[2]
+            file_path = parts[3] if len(parts) > 3 else None
 
             service = GmailExecutionTool._get_gmail_service()
             message = MIMEMultipart()
-            message['to'] = to_email
-            message['subject'] = subject
-            
+            message['to'], message['subject'] = to_email, subject
             message.attach(MIMEText(body_text, 'plain'))
 
             if file_path and os.path.exists(file_path):
-                content_type, encoding = mimetypes.guess_type(file_path)
-                if content_type is None or encoding is not None:
-                    content_type = 'application/octet-stream'
-                main_type, sub_type = content_type.split('/', 1)
+                content_type, _ = mimetypes.guess_type(file_path)
+                main_type, sub_type = (content_type or 'application/octet-stream').split('/', 1)
                 
                 with open(file_path, 'rb') as f:
                     attachment = MIMEBase(main_type, sub_type)
@@ -67,7 +58,6 @@ class GmailExecutionTool:
 
             raw_message = base64.urlsafe_b64encode(message.as_bytes()).decode('utf-8')
             send_status = service.users().messages().send(userId='me', body={'raw': raw_message}).execute()
-            
-            return f"Success! Message dispatched successfully. Message ID: {send_status.get('id')}"
+            return f"Success! Message ID: {send_status.get('id')}"
         except Exception as e:
-            return f"Failed executing Gmail automation API: {str(e)}"
+            return f"Gmail failed: {str(e)}"

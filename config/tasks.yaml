@@ -1,10 +1,9 @@
 scoping_task:
   description: >-
-    Search the web for open roles matching terms: "Python AI Engineer", "LLM Architect", 
-    or "Senior Backend Developer". Focus on finding companies prioritizing agentic frameworks.
-    Extract the company name, exact job description text, and contact email or portal link.
-  expected_output: >-
-    A structured dictionary containing 'company', 'role_title', 'job_description', and 'contact_email'.
+    Analyze the data retrieved by your search tool. Look specifically for the roles located in Chennai, India 
+    running Python, FastAPI, or Agentic AI. Identify the company name, role title, application link, and job description text.
+    Output your final answer as a clear text summary listing these specific details. Do not worry about formatting json codes.
+  expected_output: "A detailed summary textual breakdown of the discovered job opening."
   agent: scout_agent
 
 tailoring_task:
